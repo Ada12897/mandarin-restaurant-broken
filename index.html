@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <!-- БАГ #7: meta viewport удалён — сайт не адаптируется на мобильных -->
+  <title>Mandarin Restaurant — Astana</title>
+
+  <link rel="stylesheet" href="css/reset.css"/>
+  <link rel="stylesheet" href="css/base.css"/>
+  <link rel="stylesheet" href="css/layout.css"/>
+  <link rel="stylesheet" href="css/components.css"/>
+
+  <style>
+    /* БАГ #5: плохой контраст — hero-описание почти невидимо */
+    .hero p { color: #1e1e22 !important; }
+
+    /* БАГ #6: текст «Кухня и направления» выезжает за блок */
+    .section .lead {
+      width: 1400px;
+      white-space: nowrap;
+    }
+
+    /* БАГ #4: кнопка «Философия кухни» слишком маленькая */
+    .btn-tiny-bug {
+      padding: 2px 5px !important;
+      font-size: 10px !important;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container navbar">
+    <div class="brand">
+      <div class="dot"></div>
+      <div>
+        <div class="name">MANDARIN</div>
+        <div class="city">ASTANA · RESTAURANT</div>
+      </div>
+    </div>
+    <nav>
+      <a class="active" href="index.html">Главная</a>
+      <a href="pages/about.html">О нас</a>
+      <!-- БАГ #3: ссылка «Меню» ведёт на несуществующую страницу -->
+      <a href="pages/menu-not-found.html">Меню</a>
+      <a href="pages/recipes.html">Рецепты</a>
+      <a href="pages/contacts.html">Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<div class="spacer"></div>
+
+<section class="hero">
+  <div class="container">
+    <div class="kicker"><span class="line"></span> Asian fusion · kitchen & mood</div>
+    <h1>Mandarin — <span>вкус Азии</span> в центре Астаны</h1>
+    <!-- БАГ #5: текст не читается (тёмный на тёмном через style выше) -->
+    <p>
+      Официальная витрина блюд ресторана Mandarin. Здесь собраны карточки блюд с составом,
+      технологией приготовления и подачей — удобно для команды и гостей, которые любят детали.
+    </p>
+    <div class="hero-actions">
+      <a class="btn primary" href="pages/menu.html">Открыть меню</a>
+      <!-- БАГ #4: кнопка слишком маленькая — почти невозможно нажать -->
+      <a class="btn btn-tiny-bug" href="pages/about.html">Философия кухни</a>
+      <!-- БАГ #1: кнопка «Как нас найти» не реагирует на клик -->
+      <a class="btn" href="pages/contacts.html" onclick="return false;" style="cursor:not-allowed;opacity:0.5;">Как нас найти</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>Кухня и направления</h2>
+    <!-- БАГ #6: текст выезжает за границы блока (width: 1400px) -->
+    <p class="lead">
+      Меню разделено на категории, как в ресторане: закуски, основные блюда, фирменные позиции,
+      десерты и напитки. Внутри — карточки с подробностями.
+    </p>
+
+    <div class="grid">
+      <a class="card" href="pages/menu.html#starters">
+        <div class="badges">
+          <span class="badge accent">🥢 Закуски</span>
+          <span class="badge">Street</span>
+        </div>
+        <h3>Яркий старт</h3>
+        <p>Роллы, бао, лёгкие салаты и соусы с балансом сладкого/острого.</p>
+        <div class="meta">
+          <span>быстро</span><span>поделиться</span><span>аппетайзер</span>
+        </div>
+      </a>
+
+      <a class="card" href="pages/menu.html#main">
+        <div class="badges">
+          <span class="badge accent">🍜 Основные</span>
+          <span class="badge">Wok</span>
+        </div>
+        <h3>Тёплая глубина</h3>
+        <p>Лапша, рис, супы и горячие блюда с фирменными соусами Mandarin.</p>
+        <div class="meta">
+          <span>горячее</span><span>сытно</span><span>соусы</span>
+        </div>
+      </a>
+
+      <!-- БАГ #2: изображение — broken image (несуществующий src) -->
+      <div class="card" style="padding:0;overflow:hidden;">
+        <img src="images/signature-dish.jpg" alt="Фирменное блюдо Mandarin"
+             style="width:100%;height:160px;object-fit:cover;display:block;">
+        <div style="padding:16px;">
+          <div class="badges">
+            <span class="badge accent">🍣 Signature</span>
+            <span class="badge">Chef</span>
+          </div>
+          <h3>Фирменные позиции</h3>
+          <p>Блюда, которые чаще всего выбирают гости. Сильный вкус и подача.</p>
+          <div class="meta">
+            <span>хит</span><span>подача</span><span>баланс</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-grid">
+    <div class="mini"><div class="dot"></div> Mandarin Restaurant · Astana</div>
+    <div>© 2026 · Меню и карточки блюд</div>
+  </div>
+</footer>
+
+</body>
+</html>
